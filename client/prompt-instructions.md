@@ -24,3 +24,43 @@ This is a React TypeScript application for managing Nelly's rate limiting config
 - Implement proper error handling and validation
 - Keep components modular and reusable
 - Use semantic naming conventions
+
+## Use cases (by author)
+
+Conditional: Conditional rate limits are for instituting rate limits in a PINCH because your infrastructure is under attack or you “missed a spot” and you’re exposed where you didn’t expect to be. Usually it is to constrict a VERY PARTICULAR customer who is for whatever reason doing something that is causing internal infrastructure pain. The remediation is to
+a) stop the bleeding
+b) inform the customer of the rate limit
+c) remediate.
+
+A conditional rate limit has:
+Limit class
+
+Name (non null)
+Short name not null
+Incident Identification (nullable) (Not present in current schema but will add)
+Endpoint regular expression ex: “/api/v2/users” (must have)
+
+```json
+Expression as outlined in the following JSON structure:
+[
+    {
+        "limit_class" : "conditional",
+        "name": "A naughty customer",
+        "short_name": "Contact_Support_regarding_this_limit",
+        "uri" : "\/api\/.\*",
+        "limit_key": ["ngx.var.http_x_account_id"],
+        "limits" : [
+            {
+                "condition" : {
+                    "name": "Particular customer with account id 69420",
+                    "lhs": "ngx.var.http_x_account_id",
+                    "operator": "eq",
+                    "rhs" : "69420"
+                },
+                "threshold": 1,
+                "interval_seconds": 900
+            }
+         ]
+    }
+]
+```

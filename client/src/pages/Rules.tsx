@@ -8,8 +8,8 @@ import {
   ListItem,
   ListItemText,
 } from "@mui/material";
-import RuleEditor from "../ui/RuleEditor";
-import { loadConfig, saveConfig } from "../store/configStore";
+import RuleEditor from "../components/RuleEditor";
+import { loadConfig, saveConfig, exportLimitsJson } from "../store/configStore";
 
 export default function Rules() {
   const cfg = loadConfig();
@@ -21,6 +21,21 @@ export default function Rules() {
     saveConfig({ ...cfg, rules: next });
   }
 
+  function exportLimits() {
+    const limits = exportLimitsJson({ ...cfg, rules });
+    const blob = new Blob([JSON.stringify(limits, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "limits.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <Box>
       <Typography variant="h4" gutterBottom>
@@ -29,6 +44,9 @@ export default function Rules() {
       <Paper sx={{ p: 2, mb: 2 }}>
         <Button variant="contained" onClick={() => setEditing({})}>
           New Rule
+        </Button>
+        <Button sx={{ ml: 2 }} variant="outlined" onClick={exportLimits}>
+          Export limits.json
         </Button>
       </Paper>
       <Paper sx={{ p: 2 }}>

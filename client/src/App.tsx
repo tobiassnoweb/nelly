@@ -43,8 +43,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/rules" element={<Rules />} />
-          <Route path="/allowlist" element={<Allowlist />} />
-          <Route path="/network-allowlist" element={<NetworkAllowlist />} />
+          <Route path="/allowlist" element={<NetworkAllowlist />} />
           <Route path="/conditional" element={<ConditionalLimits />} />
         </Routes>
       </Container>
