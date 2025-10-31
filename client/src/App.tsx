@@ -8,9 +8,9 @@ import {
   Box,
   Button,
 } from "@mui/material";
+
 import Dashboard from "./pages/Dashboard";
 import Rules from "./pages/Rules";
-import Allowlist from "./pages/Allowlist";
 import NetworkAllowlist from "./pages/NetworkAllowlist";
 import ConditionalLimits from "./pages/ConditionalLimits";
 
